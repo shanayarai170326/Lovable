@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "build:aws": "vite build --config vite.static.config.ts",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "preview:aws": "vite preview --config vite.static.config.ts --outDir dist-static",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
