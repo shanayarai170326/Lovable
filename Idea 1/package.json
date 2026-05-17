@@ -6,9 +6,12 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "build:s3": "vite build --config vite.static.config.ts",
     "build:aws": "vite build --config vite.static.config.ts",
     "build:dev": "vite build --mode development",
+    "deploy:s3": "npm run build:s3 && bash scripts/deploy-s3.sh",
     "preview": "vite preview",
+    "preview:s3": "vite preview --config vite.static.config.ts --outDir dist-static",
     "preview:aws": "vite preview --config vite.static.config.ts --outDir dist-static",
     "lint": "eslint .",
     "format": "prettier --write ."
