@@ -60,7 +60,9 @@ export function NotificationsBell() {
       const now = Date.now();
       try {
         localStorage.setItem(SEEN_KEY, String(now));
-      } catch {}
+      } catch {
+        // Ignore private-mode storage failures; the bell can still open normally.
+      }
       setSeenAt(now);
     }
   };

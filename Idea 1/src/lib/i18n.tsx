@@ -311,7 +311,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as Lang | null;
       if (saved === "en" || saved === "hi") setLangState(saved);
-    } catch {}
+    } catch {
+      // Language selection can fall back to English if browser storage is unavailable.
+    }
   }, []);
 
   const value = useMemo<Ctx>(() => {
@@ -319,7 +321,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       setLangState(l);
       try {
         localStorage.setItem(STORAGE_KEY, l);
-      } catch {}
+      } catch {
+        // Ignore storage failures; the in-memory language state has already updated.
+      }
     };
     const t = (k: Key, vars?: Record<string, string | number>) => {
       let s = dicts[lang][k] ?? en[k] ?? String(k);

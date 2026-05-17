@@ -22,7 +22,9 @@ export function useSpeech(lang: "en" | "hi" = "en") {
 
   useEffect(() => {
     return () => {
-      try { recRef.current?.stop(); } catch {}
+      try { recRef.current?.stop(); } catch {
+        // SpeechRecognition may already be stopped during cleanup.
+      }
     };
   }, []);
 
@@ -58,7 +60,9 @@ export function useSpeech(lang: "en" | "hi" = "en") {
   }, [lang]);
 
   const stop = useCallback(() => {
-    try { recRef.current?.stop(); } catch {}
+    try { recRef.current?.stop(); } catch {
+      // SpeechRecognition may already be stopped.
+    }
     setListening(false);
   }, []);
 
